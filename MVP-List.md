@@ -1,0 +1,1 @@
+Dreamr is a low-key clone of Tumblr, which aspires to allows users to easily and seamlessly share images, quotes, videos, and more. 
