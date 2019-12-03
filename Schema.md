@@ -18,7 +18,7 @@
 |column   |data_type   | more_info   |
 |---|---|---|
 |id   | integer  | null: false, primary_key|
-|main_dream_id   | integer  | optional, foreign_key |
+|original_dream_id   | integer  | optional, foreign_key |
 |body   | text  | null: false  |
 |content_url   | text  | optional  |
 |dreamer_id   | integer  | null: false, index: true  |
@@ -27,7 +27,7 @@
 * `dreamer_id` references `dreamers`
 * index on `dreamer_id`
 
-## Aspirations(Likes)
+## Aspirations(Likes)[join table]
 |Column   |data_type   | more_info   |
 |---|---|---|
 | id  | integer  | null: false, primary_key  |
@@ -52,7 +52,7 @@
 * `dream_id` references `dreams`
 * index on `[:dream_id, :dreamer_id]`
 
-## Recurrences(Reblogs)
+## Recurrence(Reblog)[join table]
 |Column   |data_type   | more_info   |
 |---|---|---|
 | id  |integer   |  null: false, primary_key |
@@ -64,15 +64,15 @@
 * `dream_id` references `dreams`
 * index on `[:dream_id, :dreamer_id], unique: true`
 
-## (Follows)
+## (Follows)[join table]
 |Posts   |data_type   | more_info   |
 |---|---|---|
 | id  | integer  | null: false, primary_key  |
 | dreamer_id  | integer  | null: false, index: true, foreign_key |
-| dream_id  | integer  | null: false, index: true, foreign_key  |
+| followers_id  | integer  | null: false, index: true, foreign_key  |
 |created_at   |date_time   | null: false  |
 |updated_at   |date_time   | null: false  |
 * `dreamer_id` references `dreamers`
 * `dream_id` references `dreams`
-* index on `[:dream_id, :dreamer_id], unique: true`
+* index on `[:followers_id, :dreamer_id], unique: true`
 
