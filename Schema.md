@@ -7,6 +7,7 @@
 |username|string   | null: false, index: true, unique: true  |
 |email   |string   | null: false, index: true, unique: true  |
 |password_digest   |string   | null: false  |
+|profile_picture   |text   | null: false, default: "some_picture_url"  |
 |session_token   |string   | null: false, index: true, unique: true  |
 |created_at   |date_time   | null: false  |
 |updated_at   |date_time   | null: false  |
@@ -18,7 +19,7 @@
 |column   |data_type   | more_info   |
 |---|---|---|
 |id   | integer  | null: false, primary_key|
-|original_dream_id   | integer  | optional, foreign_key |
+|original_dream_id(reblog)   | integer  | optional, foreign_key |
 |body   | text  | null: false  |
 |content_url   | text  | optional  |
 |dreamer_id   | integer  | null: false, index: true  |
@@ -73,6 +74,6 @@
 |created_at   |date_time   | null: false  |
 |updated_at   |date_time   | null: false  |
 * `dreamer_id` references `dreamers`
-* `dream_id` references `dreams`
+* `followers_id` references `dreams`
 * index on `[:followers_id, :dreamer_id], unique: true`
 
