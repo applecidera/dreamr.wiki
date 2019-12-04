@@ -40,7 +40,7 @@
 * `dream_id` references `dreams`
 * index on `[:dream_id, :dreamer_id], unique: true`
 
-## Daydreams(Replies)
+## Insights(Replies)
 |Column   |data_type   | more_info   |
 |---|---|---|
 | id  |integer   |  null: false, primary_key |
@@ -53,7 +53,7 @@
 * `dream_id` references `dreams`
 * index on `[:dream_id, :dreamer_id]`
 
-## Recurrence(Reblog)[join table]
+## Snooze(Reblog)[join table]
 |Column   |data_type   | more_info   |
 |---|---|---|
 | id  |integer   |  null: false, primary_key |
@@ -65,7 +65,7 @@
 * `dream_id` references `dreams`
 * index on `[:dream_id, :dreamer_id], unique: true`
 
-## (Follows)[join table]
+## Daydreamers(Follows)[join table]
 |Posts   |data_type   | more_info   |
 |---|---|---|
 | id  | integer  | null: false, primary_key  |
