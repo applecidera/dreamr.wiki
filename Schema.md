@@ -22,6 +22,7 @@
 |original_dream_id(reblog)   | integer  | optional, foreign_key |
 |body   | text  | null: false  |
 |content_url   | text  | optional  |
+| tags | string | optional |
 |dreamer_id   | integer  | null: false, index: true  |
 |created_at   |date_time   | null: false  |
 |updated_at   |date_time   | null: false  |
