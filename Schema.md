@@ -54,18 +54,6 @@
 * `dream_id` references `dreams`
 * index on `[:dream_id, :dreamer_id]`
 
-## Snooze(Reblog)[join table]
-|Column   |data_type   | more_info   |
-|---|---|---|
-| id  |integer   |  null: false, primary_key |
-| dreamer_id  | integer  | null: false, index: true, foreign_key |
-| dream_id  | integer  | null: false, index: true, foreign_key  |
-|created_at   |date_time   | null: false  |
-|updated_at   |date_time   | null: false  |
-* `dreamer_id` references `dreamers`
-* `dream_id` references `dreams`
-* index on `[:dream_id, :dreamer_id], unique: true`
-
 ## Daydreamers(Follows)[join table]
 |Posts   |data_type   | more_info   |
 |---|---|---|
