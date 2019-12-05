@@ -9,15 +9,16 @@
 * `POST /api/session` login
 * `DELETE /api/session` logout
 ### `dreams(posts)`
-* `GET` retrieves dreams filtered by `data/params`
-* `POST` creates a dream
-* `PATCH` edits a dream
-* `DELETE` deletes a dream
+* `GET /API/dreams` retrieves dreams filtered by `data/params`
+* `GET /API/dreams/:id` retrieves a single dream
+* `POST /API/dreams` creates a dream
+* `PATCH /API/dreams/:id` edits a dream
+* `DELETE /API/dreams/:id` deletes a dream
 ### `aspirations(likes)`
-* `POST` aspire a dream
-* `DELETE` un-aspire a dream
+* `POST /API/:dream_id/aspire` aspire a dream
+* `DELETE /API/:dream_id/aspire` un-aspire a dream
 ### `insights(replies)`
-* `GET` retrieves all insights of given a dream
-* `POST` creates an insight
-* `PATCH` edits an insight
-* `DELETE` deletes an insight
+* `GET /API/:dream_id/insight` retrieves all insights of given a dream
+* `POST /API/:dream_id/insight` creates an insight
+* `PATCH /API/:dream_id/insight` edits an insight
+* `DELETE /API/:dream_id/insight` deletes an insight
