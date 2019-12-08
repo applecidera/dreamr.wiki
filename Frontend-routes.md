@@ -2,7 +2,7 @@ Components will be displayed as follows
 * `Root`
   * `App`
     * `Dashboard`
-    * `Main` (holds all dreams)
+    * `Main` (holds all posts)
 
 Routes
 
@@ -32,4 +32,9 @@ Routes
   * `/new/video`
     * `VideoForm`
 * `/main`
-  * `DreamIndex`
+  * `PostIndex`
+* `/aspirations (likes)`
+  * `PostIndex` shows index of only posts you liked
+* `/daydreamers (follows)`
+  * `UserIndex` shows index of users you follow
+
