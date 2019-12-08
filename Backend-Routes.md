@@ -2,23 +2,29 @@
 * `GET /` `StaticPagesController#root`
 
 ## API Endpoints
-### `users(dreamers)`
-* `GET /api/dreamers` fetches user data 
-* `POST /api/dreamers` creation of new user
+### `users (dreamers)`
+* `GET /api/users` fetches user data 
+* `GET /api/users/:user_Id` fetches a single users data 
+* `POST /api/users` creation of new user
 ### `session`
 * `POST /api/session` login
 * `DELETE /api/session` logout
-### `dreams(posts)`
-* `GET /API/dreams` retrieves dreams filtered by `data/params`
-* `GET /API/dreams/:id` retrieves a single dream
-* `POST /API/dreams` creates a dream
-* `PATCH /API/dreams/:id` edits a dream
-* `DELETE /API/dreams/:id` deletes a dream
-### `aspirations(likes)`
-* `POST /API/:dream_id/aspire` aspire a dream
-* `DELETE /API/:dream_id/aspire` un-aspire a dream
-### `insights(replies)`
-* `GET /API/:dream_id/insights` retrieves all insights of given a dream
-* `POST /API/:dream_id/insights` creates an insight
-* `PATCH /API/:dream_id/insights` edits an insight
-* `DELETE /API/:dream_id/insights` deletes an insight
+### `posts (dreams)`
+* `GET /API/posts` retrieves posts (dreams) filtered by `data/params`
+* `GET /API/posts/:post_id` retrieves a single post (dream)
+* `POST /API/posts` creates a post (dream)
+* `PATCH /API/posts/:post_id` edits a post (dream)
+* `DELETE /API/posts/:post_id` deletes a post (dream)
+### `likes (aspirations)`
+* `POST /API/:post_id/likes` like a post
+* `DELETE /API/:post_id/likes` un-like a post
+* `GET /API/:user_id/likes` retrieves all likes (aspirations) of given a user
+### `follows (daydreamers)`
+* `POST /API/:user_id/follow` follow a user
+* `DELETE /API/:user_id/follow` un-follow a user
+* `GET /API/:user_id/follow` retrieves all follows (daydreamers) of given a user
+### `replies (insights) BONUS`
+* `GET /API/:post_id/reply` retrieves all replies (insights) of given a post
+* `POST /API/:post_id/reply` creates a reply (insight)
+* `PATCH /API/:post_id/reply` edits a reply (insight)
+* `DELETE /API/:post_id/reply` deletes a reply (insight)
