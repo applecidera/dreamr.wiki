@@ -1,6 +1,6 @@
 # Dreamr Database Schema
 
-## Dreamers(Users)
+## Users (dreamers)
 | column | data_type | more_info |
 |--------|-----------|-----------|
 |  id    |integer   | null: false, pimary_key   |
@@ -15,54 +15,54 @@
 * index on `email` `unique: true`
 * index on `session_token` `unique: true`
 
-## Dreams(Posts)
+## Posts
 |column   |data_type   | more_info   |
 |---|---|---|
 |id   | integer  | null: false, primary_key|
-|original_dream_id(reblog)   | integer  | optional, foreign_key |
+|original_post_id(reblog)   | integer  | default: null, foreign_key |
 |body   | text  | null: false  |
 |content_url   | text  | optional  |
 | tags | string | optional |
-|dreamer_id   | integer  | null: false, index: true  |
+|user_id   | integer  | null: false, index: true  |
 |created_at   |date_time   | null: false  |
 |updated_at   |date_time   | null: false  |
-* `dreamer_id` references `dreamers`
-* index on `dreamer_id`
+* `user_id` references `users`
+* index on `user_id`
 
-## Aspirations(Likes)[join table]
+## Likes (Aspirations) [join table]
 |Column   |data_type   | more_info   |
 |---|---|---|
 | id  | integer  | null: false, primary_key  |
-| dreamer_id  | integer  | null: false, index: true, foreign_key |
-| dream_id  | integer  | null: false, index: true, foreign_key  |
+| user_id  | integer  | null: false, index: true, foreign_key |
+| post_id  | integer  | null: false, index: true, foreign_key  |
 |created_at   |date_time   | null: false  |
 |updated_at   |date_time   | null: false  |
-* `dreamer_id` references `dreamers`
-* `dream_id` references `dreams`
-* index on `[:dream_id, :dreamer_id], unique: true`
+* `user_id` references `users`
+* `post_id` references `posts`
+* index on `[:post_id, :user_id], unique: true`
 
-## Insights(Replies)
+## Replies (Insights) (Bonus)
 |Column   |data_type   | more_info   |
 |---|---|---|
 | id  |integer   |  null: false, primary_key |
-| dreamer_id  | integer  | null: false, index: true, foreign_key |
-| dream_id  | integer  | null: false, index: true, foreign_key  |
+| user_id  | integer  | null: false, index: true, foreign_key |
+| post_id  | integer  | null: false, index: true, foreign_key  |
 | body  | text  | null: false  |
 |created_at   |date_time   | null: false  |
 |updated_at   |date_time   | null: false  |
-* `dreamer_id` references `dreamers`
-* `dream_id` references `dreams`
-* index on `[:dream_id, :dreamer_id]`
+* `user_id` references `users`
+* `post_id` references `posts`
+* index on `[:post_id, :user_id]`
 
-## Daydreamers(Follows)[join table]
+## Follows (Daydreamers) [join table]
 |Posts   |data_type   | more_info   |
 |---|---|---|
 | id  | integer  | null: false, primary_key  |
-| dreamer_id  | integer  | null: false, index: true, foreign_key |
+| user_id  | integer  | null: false, index: true, foreign_key |
 | followers_id  | integer  | null: false, index: true, foreign_key  |
 |created_at   |date_time   | null: false  |
 |updated_at   |date_time   | null: false  |
-* `dreamer_id` references `dreamers`
-* `followers_id` references `dreams`
-* index on `[:followers_id, :dreamer_id], unique: true`
+* `user_id` references `users`
+* `followers_id` references `users`
+* index on `[:followers_id, :user_id], unique: true`
 
