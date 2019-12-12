@@ -18,11 +18,9 @@
 ### `likes (aspirations)`
 * `POST /API/:post_id/likes` like a post
 * `DELETE /API/:post_id/likes` un-like a post
-* `GET /API/:user_id/likes` retrieves all likes (aspirations) of given a user
 ### `follows (daydreamers)`
 * `POST /API/:user_id/follow` follow a user
 * `DELETE /API/:user_id/follow` un-follow a user
-* `GET /API/:user_id/follow` retrieves all follows (daydreamers) of given a user
 ### `replies (insights) BONUS`
 * `GET /API/:post_id/reply` retrieves all replies (insights) of given a post
 * `POST /API/:post_id/reply` creates a reply (insight)
